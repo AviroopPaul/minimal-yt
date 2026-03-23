@@ -1,6 +1,12 @@
 # minimal-yt
 
 A Chrome extension that replaces YouTube's UI with a minimal, text-only, black & white interface. No distractions, no thumbnails, no recommendations algorithm fighting for your attention.
+### Home Page
+<img width="1919" height="1044" alt="image" src="https://github.com/user-attachments/assets/ae3c3439-986d-49a6-a865-9d6c89e279ed" />
+
+### Video Player 
+<img width="1919" height="1044" alt="image" src="https://github.com/user-attachments/assets/b677076e-fc5d-48c8-a19d-9d7e969f5926" />
+
 
 ## Features
 
@@ -10,10 +16,6 @@ A Chrome extension that replaces YouTube's UI with a minimal, text-only, black &
 - **Search** — Search YouTube directly from the minimal interface
 - **Comments** — Read, post, and reply to comments. Collapsible with threaded replies
 - **Toggle on/off** — Quickly enable or disable from the popup without uninstalling
-
-## Screenshots
-
-*Black background. Monospace font. Just text.*
 
 ## Install
 
