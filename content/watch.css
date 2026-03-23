@@ -1,0 +1,454 @@
+/*
+  Instead of display:none, we push YouTube's UI off-screen.
+  This lets elements (like the Ask button and Gemini panel) initialize
+  in the background while the user only sees our UI.
+*/
+html.myt-watch-active body > *:not(#myt-watch) {
+  position: fixed !important;
+  left: -200vw !important;
+  top: -200vh !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+html.myt-watch-active body {
+  background: #000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* When we pull the gemini panel into our layout, restore it */
+#myt-gemini-container ytd-engagement-panel-section-list-renderer,
+#myt-gemini-container ytd-engagement-panel-section-list-renderer * {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+
+#myt-watch {
+  background: #000;
+  color: #fff;
+  font-family: 'Courier New', 'Courier', monospace;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+}
+
+#myt-watch * {
+  box-sizing: border-box;
+}
+
+/* Left column: title, description, comments */
+.myt-w-info {
+  flex: 0 0 45%;
+  max-width: 45%;
+  padding: 24px 32px;
+  overflow-y: auto;
+  height: 100vh;
+  border-right: 1px solid #181818;
+}
+
+/* Right column: Gemini Ask chat - no label, fills full height */
+.myt-w-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header / nav */
+.myt-w-header {
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.myt-w-header-logo {
+  height: 48px;
+  width: auto;
+}
+
+.myt-w-back {
+  color: #888;
+  text-decoration: none;
+  font-size: 12px;
+  border: 1px solid #333;
+  padding: 3px 10px;
+}
+
+.myt-w-back:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+/* Title */
+.myt-w-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.myt-w-channel {
+  font-size: 13px;
+  color: #ddd;
+  margin-bottom: 4px;
+}
+
+.myt-w-stats {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+/* Description */
+.myt-w-section-label {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+
+.myt-w-desc {
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 8px;
+  max-height: 200px;
+  overflow: hidden;
+  transition: max-height 0.3s;
+}
+
+.myt-w-desc.expanded {
+  max-height: none;
+}
+
+.myt-w-expand {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.myt-w-expand:hover {
+  color: #fff;
+}
+
+/* Comments toggle */
+.myt-w-comments-toggle {
+  cursor: pointer;
+  user-select: none;
+  border-top: 1px solid #333;
+  padding-top: 16px;
+}
+
+.myt-w-comments-toggle:hover {
+  color: #fff;
+}
+
+.myt-w-comments-section.myt-collapsed {
+  display: none;
+}
+
+/* Comments */
+.myt-w-comments {
+  margin-top: 8px;
+}
+
+.myt-w-comment {
+  padding: 10px 0;
+  border-bottom: 1px solid #333;
+}
+
+.myt-w-comment-author {
+  font-size: 12px;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.myt-w-comment-time {
+  font-size: 11px;
+  color: #888;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+.myt-w-comment-text {
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.myt-w-comment-likes {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.myt-w-load-more {
+  background: #111;
+  color: #ccc;
+  border: 1px solid #333;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.myt-w-load-more:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+/* Gemini chat area - fills entire right column */
+#myt-gemini-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0a0a0a;
+  position: relative;
+}
+
+#myt-gemini-container .myt-w-gemini-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* Blinking dots loader */
+@keyframes myt-blink {
+  0%, 80%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+
+.myt-w-loader-dots span {
+  animation: myt-blink 1.4s infinite both;
+  font-size: 20px;
+}
+
+.myt-w-loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+.myt-w-loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Embedded gemini panel - full size, hide close/X button */
+#myt-gemini-container ytd-engagement-panel-section-list-renderer {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  background: #0a0a0a !important;
+  overflow-y: auto !important;
+}
+
+/* Hide the close/X button on the gemini panel */
+#myt-gemini-container #visibility-button,
+#myt-gemini-container ytd-engagement-panel-title-header-renderer button[aria-label="Close"],
+#myt-gemini-container ytd-engagement-panel-title-header-renderer .close-button,
+#myt-gemini-container ytd-engagement-panel-title-header-renderer yt-icon-button,
+#myt-gemini-container ytd-engagement-panel-title-header-renderer yt-button-shape[id="visibility-button"],
+#myt-gemini-container [id="visibility-button"] {
+  display: none !important;
+}
+
+/* Remove any fixed/max widths on all elements inside gemini container */
+#myt-gemini-container * {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Force the chat input form to span full width */
+#myt-gemini-container .chatInputViewModelChatInputForm {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  padding: 8px 5% !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  background: #0a0a0a !important;
+  z-index: 10 !important;
+}
+
+#myt-gemini-container .chatInputViewModelChatInput {
+  width: 100% !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+#myt-gemini-container .chatInputViewModelChatDisclaimer {
+  display: none !important;
+}
+
+#myt-gemini-container input,
+#myt-gemini-container textarea,
+#myt-gemini-container [contenteditable] {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Add comment box */
+.myt-w-add-comment {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.myt-w-add-comment textarea {
+  background: #0a0a0a;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 8px 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.myt-w-add-comment textarea::placeholder {
+  color: #555;
+}
+
+.myt-w-add-comment textarea:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.myt-w-add-comment button {
+  align-self: flex-end;
+  background: #111;
+  color: #ccc;
+  border: 1px solid #333;
+  padding: 5px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.myt-w-add-comment button:hover:not(:disabled) {
+  color: #fff;
+  border-color: #666;
+}
+
+.myt-w-add-comment button:disabled {
+  color: #444;
+  cursor: default;
+}
+
+/* Comment action buttons (like, reply) */
+.myt-w-comment-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.myt-w-action-btn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  padding: 2px 0;
+}
+
+.myt-w-action-btn:hover {
+  color: #fff;
+}
+
+.myt-w-action-btn.liked {
+  color: #4a9eff;
+}
+
+/* Reply box */
+.myt-w-reply-box {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 16px;
+  border-left: 1px solid #222;
+}
+
+.myt-w-reply-input {
+  background: #0a0a0a;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 6px 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.myt-w-reply-input::placeholder {
+  color: #555;
+}
+
+.myt-w-reply-input:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.myt-w-reply-submit {
+  align-self: flex-end;
+}
+
+/* Replies container */
+.myt-w-replies {
+  margin-left: 16px;
+  padding-left: 12px;
+  border-left: 1px solid #333;
+}
+
+/* Inline reply (optimistic + loaded replies) */
+.myt-w-reply {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+.myt-w-loading {
+  color: #888;
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+.myt-w-error {
+  color: #a44;
+  font-size: 13px;
+  padding: 20px 0;
+}

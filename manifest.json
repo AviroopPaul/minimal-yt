@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal YT",
+  "version": "0.1.0",
+  "description": "A minimal, text-only YouTube subscription feed viewer",
+  "permissions": [
+    "storage",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content/early-hide.js"],
+      "css": ["content/early-hide.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/"],
+      "js": ["shared/constants.js", "shared/innertube.js", "content/subscriptions.js"],
+      "css": ["content/subscriptions.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icon.jpg"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ],
+  "options_page": "options/options.html",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Minimal YT"
+  }
+}

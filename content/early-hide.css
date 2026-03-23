@@ -1,0 +1,14 @@
+/*
+  Injected at document_start on ALL youtube.com pages.
+  Hides everything instantly with a black screen, before YouTube renders anything.
+  The content scripts (running later) will add the proper UI and
+  remove this class if the page doesn't need hiding (e.g. non-home, non-watch).
+*/
+html.myt-early-hide body {
+  background: #000 !important;
+  visibility: hidden !important;
+}
+
+html.myt-early-hide body > * {
+  visibility: hidden !important;
+}
